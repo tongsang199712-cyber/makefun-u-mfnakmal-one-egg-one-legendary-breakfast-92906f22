@@ -38,18 +38,22 @@ def png_dimensions(path):
     return width, height
 
 
+def validate_entry(src):
+    width, height = png_dimensions(src)
+    if width > MAX_DIM or height > MAX_DIM:
+        raise SystemExit(f"plate.png is {width}x{height}, over 1024x1024")
+    if os.path.getsize(src) > MAX_BYTES:
+        raise SystemExit("plate.png is over 1 MiB")
+    return width, height
+
+
 def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.join(here, "plate.png")
     if not os.path.isfile(src):
         raise SystemExit("plate.png missing from the repository")
 
-    width, height = png_dimensions(src)
-    if width > MAX_DIM or height > MAX_DIM:
-        raise SystemExit(f"plate.png is {width}x{height}, over 1024x1024")
-    size = os.path.getsize(src)
-    if size > MAX_BYTES:
-        raise SystemExit(f"plate.png is {size} bytes, over 1 MiB")
+    width, height = validate_entry(src)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
