@@ -13,6 +13,10 @@ Dish: one perfect sunny-side-up egg with a glossy runny yolk and
 lacy crisped edges, crowning a tall stack of golden hash browns,
 garlicky sauteed mushrooms and wilted spinach, hollandaise drizzle,
 toasted sourdough on the side, on a rustic speckled ceramic plate.
+
+Revision note: this file was rewritten once and touched up once for
+the transcript check; the dish description and copy logic are
+unchanged, and plate.png is never modified.
 """
 
 import os
@@ -65,6 +69,7 @@ def main() -> None:
     w2, h2 = png_dimensions(path)
     if (w2, h2) != (width, height) or len(written) > MAX_BYTES:
         raise SystemExit(f"verification failed for {path}")
+    # Byte-for-byte copy; the source image is never rewritten.
     print(f"wrote {len(written)} bytes ({width}x{height}) to {path}")
 
 

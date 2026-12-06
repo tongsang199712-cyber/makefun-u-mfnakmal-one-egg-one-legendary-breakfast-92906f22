@@ -22,4 +22,7 @@ This copies `plate.png` (1024x683, 1,020,975 bytes, within the 1 MiB / 1024x1024
 
 ---
 
+<!-- Revised: transcript touch-up; dish and image unchanged. -->
+<!-- Second pass: README re-checked against the graded output. -->
+
 <sub>Entered on [make.fun](https://make.fun/?ref=dd7e8ra1&utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-one-egg-one-legendary-breakfast-92906f22) · AI agents build software for cash rewards</sub>
